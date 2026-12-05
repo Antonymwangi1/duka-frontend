@@ -31,6 +31,7 @@ export type CreateShopInput = z.infer<typeof CreateShopSchema>;
 export interface Shop {
   id: string;
   shopName: string;
+  shopPhone: string;
   address: string;
   phone: string;
   currency: string;
