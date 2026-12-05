@@ -12,6 +12,7 @@ interface User {
 interface Shop {
   id: string;
   shopName: string;
+  shopPhone: string;
   address: string;
   currency: string;
 }

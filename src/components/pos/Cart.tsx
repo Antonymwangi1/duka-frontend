@@ -42,6 +42,7 @@ export function Cart({
   const [paymentMethod, setPaymentMethod] = useState<"CASH" | "MPESA">("CASH");
   const [discount, setDiscount] = useState<number>(0);
   const [notes, setNotes] = useState("");
+  const [cashGiven, setCashGiven] = useState<number>();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -68,6 +69,7 @@ export function Cart({
         paymentMethod,
         discount,
         notes: notes || undefined,
+        amountPaid: paymentMethod === "CASH" ? cashGiven : undefined,
       });
 
       // Invalidate relevant caches
@@ -176,6 +178,21 @@ export function Cart({
             </SelectContent>
           </Select>
         </div>
+
+        {/* if payment method is Cash */}
+        {paymentMethod === "CASH" && (
+          <div className="flex items-center gap-3">
+            <Label className="text-sm shrink-0 w-20">Cash Given</Label>
+            <Input
+              type="number"
+              min={total}
+              value={cashGiven}
+              onChange={(e) => setCashGiven(Number(e.target.value))}
+              className="h-8 text-sm"
+              placeholder={money(total)}
+            />
+          </div>
+        )}
 
         {/* Notes */}
         <div className="flex items-center gap-3">
